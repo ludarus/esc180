@@ -67,7 +67,11 @@ def detect_row(
 ) -> tuple[int, int]:
     opens = 0
     semis = 0
-    y, x = y_start, x_start
+    if d_y == -1 and d_x == -1:
+        y, x = 8 - y_start, 8 - x_start
+    else:
+        y, x = y_start, x_start
+
     run_length = 0
 
     while is_in_bounds(board, y, x):
@@ -118,6 +122,7 @@ def detect_rows(board: list[list[str]], col: str, length: int) -> tuple[int, int
 
 # trivial
 def search_max(board: list[list[str]]) -> tuple[int, int]:
+    """looks for best score with a depth of 1"""
     best_score = None
     best_move = None
 
@@ -156,7 +161,6 @@ def is_win(board: list[list[str]]) -> str:
                     and board[prev_y][prev_x] == player
                 ):
                     continue
-                
 
                 # pretty simple, go down the line and check for EXACTLY five
                 count = 0

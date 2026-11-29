@@ -77,6 +77,8 @@ def simulate_activity(activity: str, duration: float) -> None:
         return
 
     global cur_time
+    global cur_battery
+    global good_battery_health
 
     match activity.lower():
         case "charge":
@@ -140,18 +142,24 @@ def duration_fast_charge_possible() -> float:
 
 
 def get_cur_temp() -> float:
+    global cur_temp
     return cur_temp
 
 
 def get_cur_charge() -> float:
+    global cur_battery
     return cur_battery
 
 
 def get_cur_battery_health() -> bool:
+    global good_battery_health
     return good_battery_health
 
 
 def charge_time_needed(minutes: float) -> float | None:
+    global cur_time
+    global attempts_above_90
+
     battery_needed: float = minutes * abs(DEPLETING_PERCENT_RATE)
     battery_missing: float = battery_needed - get_cur_charge()
 
